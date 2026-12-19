@@ -1,0 +1,161 @@
+{
+  "info": {
+    "name": "CNPM_19-12 - Backend Trung tam Dao tao Tin hoc",
+    "description": "Bo API kiem thu NestJS + MongoDB (CNPM_19-12) theo BTTRIENKHAIWEB.pdf",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Health Check (GET /health)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "2. Thong tin trung tam (GET /api/center)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/center"
+      }
+    },
+    {
+      "name": "3a. Danh sach khoa hoc (GET /api/courses)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/courses"
+      }
+    },
+    {
+      "name": "3b. Loc khoa hoc dang mo (GET /api/courses?status=true)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses?status=true",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses"],
+          "query": [{ "key": "status", "value": "true" }]
+        }
+      }
+    },
+    {
+      "name": "3c. Loc khoa hoc da dong (GET /api/courses?status=false)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses?status=false",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses"],
+          "query": [{ "key": "status", "value": "false" }]
+        }
+      }
+    },
+    {
+      "name": "4a. Chi tiet khoa hoc ton tai (GET /api/courses/1)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/courses/1"
+      }
+    },
+    {
+      "name": "4b. Chi tiet khoa hoc khong ton tai (GET /api/courses/999)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/courses/999"
+      }
+    },
+    {
+      "name": "4c. Chi tiet khoa hoc ID khong hop le (GET /api/courses/abc)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/courses/abc"
+      }
+    },
+    {
+      "name": "5a. Tim kiem theo ten - React (GET /api/courses/search?name=React)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/search?name=React",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses", "search"],
+          "query": [{ "key": "name", "value": "React" }]
+        }
+      }
+    },
+    {
+      "name": "5b. Tim kiem khong phan biet hoa thuong (GET /api/courses/search?name=react)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/search?name=react",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses", "search"],
+          "query": [{ "key": "name", "value": "react" }]
+        }
+      }
+    },
+    {
+      "name": "5c. Tim kiem khong co ket qua (GET /api/courses/search?name=KhongTonTai)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/search?name=KhongTonTai",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses", "search"],
+          "query": [{ "key": "name", "value": "KhongTonTai" }]
+        }
+      }
+    },
+    {
+      "name": "6. Them khoa hoc moi (POST /api/courses)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"courseName\": \"TypeScript nang cao\",\n  \"duration\": 24,\n  \"tuition\": 2500000,\n  \"description\": \"Generics, Decorators, Utility Types va thuc hanh cung NestJS.\",\n  \"status\": true\n}"
+        },
+        "url": "{{baseUrl}}/api/courses"
+      }
+    },
+    {
+      "name": "7. Cap nhat mot phan khoa hoc (PATCH /api/courses/9)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tuition\": 2700000,\n  \"status\": false\n}"
+        },
+        "url": "{{baseUrl}}/api/courses/9"
+      }
+    },
+    {
+      "name": "8. Xoa khoa hoc (DELETE /api/courses/9)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/courses/9"
+      }
+    }
+  ]
+}
