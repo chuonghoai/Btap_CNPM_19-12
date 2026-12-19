@@ -12,8 +12,9 @@ import { HealthModule } from './health/health.module';
       inject: [ConfigService],
       useFactory: (configService: ConfigService) => ({
         uri:
-          configService.get<string>('MONGO_URI') ||
+          configService.get<string>('MONGODB_URI') ||
           'mongodb://127.0.0.1:27017/CNPM_19-12',
+        dbName: 'CNPM_19-12',
       }),
     }),
     HealthModule,
@@ -21,4 +22,4 @@ import { HealthModule } from './health/health.module';
     CoursesModule,
   ],
 })
-export class AppModule {}
+export class AppModule { }
